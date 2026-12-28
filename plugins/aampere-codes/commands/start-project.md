@@ -9,9 +9,29 @@ used git. All text you show them must be extremely simple English with zero
 git/developer jargon ("save to GitHub", never "push to remote origin").
 Load and follow the `vibe-coding-standards` skill for all technical work.
 
-## Step 0 — print the plan first
+## Step 0 — choose how to build it, then print the plan
 
-Before doing anything else, print exactly this checklist:
+First do the silent pre-checks at the end of this step. Then ask how they want to
+build the project. Use the question tool if you have one, with these two options
+and these texts:
+
+> **How should we build it?**
+>
+> **Classic** — You and Claude build it together in the chat. You say what comes
+> next, look at each result and decide when to save. Good for small tools, quick
+> helpers and trying something out.
+>
+> **Loop** — You describe what you want and answer questions at the start. Claude
+> then plans, builds and checks the project mostly by itself, and comes back when
+> there is something to try or to decide. Good for bigger projects that grow over
+> weeks. The setup takes a few more steps, and you need access to Aampere's GitHub.
+
+If they are unsure, ask what they want to build and recommend one, with the reason
+in one sentence. Classic is the safe choice for anything small.
+
+- **Loop:** follow `${CLAUDE_PLUGIN_ROOT}/commands/loop-init.md` from its start, and
+  nothing else in this file. The `vibe-coding-standards` skill does not apply there.
+- **Classic:** continue here. Print exactly this checklist:
 
 ```
 Here's what happens now:
@@ -23,15 +43,19 @@ Here's what happens now:
 
 As each stage completes, re-print the checklist with finished items ticked (✅).
 
-(Silent pre-checks, before printing anything:
+(Silent pre-checks, before asking or printing anything:
 
+- If the current folder contains `scripts/shared-files.txt`, it is a project that
+  uses the loop process: tell the user to type `/loop-start` here for something
+  new, or `/loop-run` to continue. Then stop.
 - If the current folder already contains a project — a `.aampere.json` or
   `package.json` exists — do NOT print the checklist; tell the user this folder
   already has a project and suggest `/continue-tasks` here, or `/start-project`
   in a new, empty folder. Then stop.
 - If the current folder is NOT empty (ignore OS junk like `desktop.ini`,
   `Thumbs.db`, `.DS_Store` and empty subfolders), or is clearly a personal
-  folder (home directory, Desktop, Documents, Downloads): NEVER scaffold here —
+  folder (home directory, Desktop, Documents, Downloads): this matters only for
+  Classic, so ask after they have chosen it. NEVER scaffold here —
   a later save would upload personal files to a company repo. Ask one question:
   "This folder already has other files in it. Every app needs its own empty
   folder — should I create one in here and set your app up inside it?"

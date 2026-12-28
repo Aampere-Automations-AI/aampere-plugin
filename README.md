@@ -3,7 +3,10 @@
 Claude Code plugin marketplace for Aampere's internal vibe-coding platform.
 It contains one plugin, **aampere-codes**, which gives every session:
 
-- `/start-project` — new project setup (interview → scaffold → secret protection → first save → GitHub)
+- `/start-project` — new project setup. Asks first which way to build: classic
+  (interview → scaffold → secret protection → first save → GitHub) or loop (`/loop-init`)
+- `/loop-init` — sets up a new project with the shared process in the
+  `loop-process` repository
 - `/plan-project` — flesh out the roadmap together
 - `/split-into-tasks` — break a fleshed-out roadmap into session-sized task groups
 - `/continue-tasks` — resume after a break
@@ -37,13 +40,16 @@ Automatic (the marketplace is registered with auto-update). Manual:
 .claude-plugin/marketplace.json     ← marketplace manifest
 plugins/aampere-codes/
   .claude-plugin/plugin.json        ← plugin manifest
-  commands/*.md                     ← the six commands
+  commands/*.md                     ← the seven commands
   skills/vibe-coding-standards/     ← shared standards (auto-loaded when coding)
   template/                         ← bundled copy of aampere-template used by
                                       /start-project, so setup never depends on org access
 ```
 
 Notes for maintainers:
+
+- `/loop-init` only guides the person. The work is done by `scripts/new-project.sh`
+  and `scripts/setup.sh` in `loop-process`, which are tested there on Mac and Windows.
 
 - Keep `plugins/aampere-codes/template/` in sync with the `aampere-template`
   repo when the template changes — **except** `template/.betterleaks.toml`,
