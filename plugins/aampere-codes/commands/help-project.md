@@ -10,7 +10,11 @@ Print the following content (adjust nothing except formatting):
 
 - **/start-project** — begin a brand-new project in an empty folder. Asks a few questions,
   sets everything up, makes the first save. The only command you need to remember
-  for new projects.
+  for new projects. It lets you choose between two ways to build: **classic** (you
+  and Claude build together in the chat) and **loop** (Claude plans, builds and
+  checks mostly by itself, and asks you when it needs a decision).
+- **/loop-init** — sets up a new project for the loop way. `/start-project` does
+  this for you when you choose it.
 - **/plan-project** — flesh out the plan together: what's in, what's out, and the
   step-by-step checklist. Recommended for anything bigger than a quick helper.
 - **/split-into-tasks** — for larger projects: breaks the finished roadmap into
@@ -20,6 +24,13 @@ Print the following content (adjust nothing except formatting):
 - **/ship-project** — save everything to GitHub. Also sets up the online backup the first
   time (once you have access).
 - **/help-project** — this overview.
+
+**In a loop project**, use these instead of the commands above:
+
+- **/loop-start** — say what you want: the whole project, a part of it or one feature.
+- **/loop-run** — Claude continues working by itself.
+- To see where the project stands, double-click `canvas.command` (Mac) or
+  `canvas.cmd` (Windows) in the project's folder.
 
 ## Quick answers
 
