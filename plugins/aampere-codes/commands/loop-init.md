@@ -29,21 +29,22 @@ On Windows, run every command in Git Bash (the Bash tool), never in PowerShell.
 
 ```
 Here's what happens now:
-  ① Two short questions
+  ① We choose a name
   ② I check the programs we need
   ③ You sign in to GitHub (in the browser)
   ④ I create the project, you connect it with one click
   ⑤ I fill it and check that everything works
 ```
 
-## ① Two questions
+## ① The name
 
-Skip what `/start-project` already asked.
+Ask only what the project should be called. The name may have small letters,
+digits and hyphens, for example `offer-checker`. If theirs has anything else,
+suggest the closest one that works.
 
-1. What should the project do? One or two sentences are enough. The detailed
-   questions come later.
-2. Suggest a short name made of small letters, digits and hyphens, for example
-   `offer-checker`. Ask whether it fits.
+Do not ask what the project should do: `/loop-start` does that in a new chat,
+which cannot see this one. If they tell you anyway, say that you hand it back to
+them at the end, and do not discuss it here.
 
 Then choose the folder that will hold the project. The project gets its own
 folder there, and a second folder, `loop-process`, is placed next to it.
@@ -107,6 +108,8 @@ are not signed in, ask whether they have a GitHub account.
 
 **The shared process.** If `<parent>/loop-process` does not exist:
 `gh repo clone Aampere-Automations-AI/loop-process "<parent>/loop-process"`
+If it exists, bring it up to date, because an old copy cannot do step ⑤:
+`cd "<parent>/loop-process" && gh repo sync`
 If GitHub answers "not found" although their access is active, they send Marco:
 **"Please give `<GH_LOGIN>` access to the loop-process repository."**
 
@@ -149,7 +152,7 @@ without it, Claude cannot save anything in the project.
 
 ## ⑤ Fill and check
 
-Run `bash "<parent>/loop-process/scripts/new-project.sh" fill <name> "<what it does, in one sentence>"`
+Run `bash "<parent>/loop-process/scripts/new-project.sh" fill <name>`
 with a time limit of ten minutes.
 
 - It ends with "Ready:": done.
@@ -170,7 +173,9 @@ Print the checklist with every stage ticked, then:
 > What to do next:
 > 1. Start a **new** chat in Claude Code and choose the folder `<parent>/<name>`.
 >    This chat cannot be used for it.
-> 2. Type `/loop-start`. Claude asks you what you want, one question at a time.
+> 2. Type `/loop-start`, and paste everything you already have, such as notes or
+>    lists, in any order. Claude saves it word for word, then asks what is still
+>    open, one question at a time.
 > 3. When Claude says that the plan is stored, type `/loop-run`. Claude then
 >    builds by itself, and tells you when it needs an answer or when there is
 >    something to try.
@@ -179,6 +184,11 @@ Print the checklist with every stage ticked, then:
 > folder.
 
 On Windows, write `canvas.cmd` instead of `canvas.command`.
+
+If they said in this chat what the project should do, put `/loop-start` followed
+by all of their words, unchanged, in one code block in place of the text of step
+2, and tell them to copy it into the new chat. Leave out passwords and keys, and
+say so.
 
 Do not start building in this chat: Claude's sign-in and the safety rules only
 apply in a new chat in the project's folder.
