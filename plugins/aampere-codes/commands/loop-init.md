@@ -130,18 +130,19 @@ give it. Show them:
 > One click is needed from you. It lets Claude work in this project, and only
 > in projects that are on this list.
 >
-> 1. Open https://github.com/organizations/Aampere-Automations-AI/settings/installations/198621354
+> 1. Open https://github.com/apps/aampere-loop/installations/new
 > 2. Scroll down to **Repository access**. **Only select repositories** is
 >    already chosen. Leave it like that.
 > 3. Click **Select repositories** and type `<name>`.
-> 4. Click `<name>` in the list. The projects that were there before must stay.
-> 5. Click the green **Save** button.
+> 4. Click `<name>` in the list. Projects that Claude can already use keep
+>    their access.
+> 5. Click the button at the bottom: **Update access** or **Save**.
 > 6. Come back here and write "done".
 >
-> Does the page say "404" or is there no **Save** button? Then your account may
-> not do this. Send Marco this on Slack, and write "done" when Marco answers:
+> Does the page say "404", is `<name>` not in the list, or does it say
+> **request** next to it? Then your account may not do this. Send Marco this on Slack, and write "done" when Marco answers:
 > **"Please add the repository `<name>` to the GitHub App aampere-loop:
-> https://github.com/organizations/Aampere-Automations-AI/settings/installations/198621354"**
+> https://github.com/apps/aampere-loop/installations/new"**
 
 Every new project needs this once. Do not skip it, even if they are in a hurry:
 without it, Claude cannot save anything in the project.
