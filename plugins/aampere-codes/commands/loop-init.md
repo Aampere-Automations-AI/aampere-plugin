@@ -113,7 +113,7 @@ If GitHub answers "not found" although their access is active, they send Marco:
 **Claude's own sign-in.** Claude works on GitHub through a separate sign-in, so
 that everybody can see what Claude did and what a person did. Tell them that
 they need to enter a second code, and why. Run this in the background:
-`bash "<parent>/loop-process/scripts/setup.sh"`
+`cd "<parent>/loop-process" && bash scripts/setup.sh`
 If it prints a code, show them the same three steps as above with the new code.
 If it ends without printing a code, they were signed in already. It is done
 when it says "New Claude sessions in this folder act on GitHub as …".
